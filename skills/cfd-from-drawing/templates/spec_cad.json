@@ -1,0 +1,135 @@
+{
+ "_help": "leaf = [value, TAG, source]; TAG: EXACT_DRAWING INFERRED USER ASSUMPTION TBD CONFLICT. mm, kg/s, deg C, SI. X = 0 on the channel face of the LEFT tubesheet, +Z up, -Y front. Keys starting with _ are ignored.",
+ "name": "TAG",
+ "title": "Equipment title",
+ "type": "cad",
+ "drawing": {
+  "files": [
+   "drawing/..."
+  ]
+ },
+ "geometry": {
+  "_free": "every drawing dimension used by model/build.py, as leaves",
+  "D": [
+   null,
+   "TBD",
+   ""
+  ]
+ },
+ "regions": {
+  "fluid1": {
+   "kind": "fluid",
+   "step": "model/fluid1.step",
+   "size": 5.0,
+   "rho": [
+    null,
+    "TBD",
+    ""
+   ],
+   "cp": [
+    null,
+    "TBD",
+    ""
+   ],
+   "mu": [
+    null,
+    "TBD",
+    ""
+   ],
+   "k": [
+    null,
+    "TBD",
+    ""
+   ]
+  },
+  "wall": {
+   "kind": "solid",
+   "step": "model/wall.step",
+   "size": 5.0,
+   "rho": [
+    null,
+    "TBD",
+    ""
+   ],
+   "cp": [
+    null,
+    "TBD",
+    ""
+   ],
+   "k": [
+    null,
+    "TBD",
+    ""
+   ]
+  }
+ },
+ "patches": [
+  {
+   "name": "in1",
+   "region": "fluid1",
+   "box": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bc": {
+    "type": "inlet",
+    "m": 0.1,
+    "T": 80.0
+   }
+  },
+  {
+   "name": "out1",
+   "region": "fluid1",
+   "box": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bc": {
+    "type": "outlet"
+   }
+  },
+  {
+   "name": "heater",
+   "region": "wall",
+   "box": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bc": {
+    "type": "wall",
+    "T": 150.0
+   }
+  }
+ ],
+ "principle": {
+  "diagram": "",
+  "arrangement": [
+   null,
+   "TBD",
+   ""
+  ],
+  "notes": []
+ },
+ "turbulence": "kOmegaSST | laminar",
+ "buoyancy": false,
+ "mesh": {
+  "curv": 16
+ },
+ "run": {
+  "np": 6,
+  "iter_a": 200,
+  "iter_b": 40
+ }
+}

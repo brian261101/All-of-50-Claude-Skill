@@ -1,0 +1,80 @@
+{
+ "_about": "Worked example, engine shell_tube: 2-pass exchanger with flat left cover and 2:1 right head, generated square layout. Not a real equipment: every value is a test value. Keys starting with _ are ignored. tests/selftest.py runs it (about 3 min).",
+ "name": "TP2",
+ "title": "Two-pass test exchanger",
+ "type": "shell_tube",
+ "geometry": {
+  "shell": {"id": [205.0, "ASSUMPTION", "test value"], "od": [219.1, "ASSUMPTION", "test value"], "length": [1200.0, "ASSUMPTION", "test value"]},
+  "tubesheet": {"t": [30.0, "ASSUMPTION", "test value"], "od": [330.0, "ASSUMPTION", "test value"]},
+  "tube": {"od": [19.05, "ASSUMPTION", "test value"], "t": [2.11, "ASSUMPTION", "test value"]},
+  "layout": {
+   "pattern": "sq",
+   "pitch": [25.4, "ASSUMPTION", "test value"],
+   "otl": [190.0, "ASSUMPTION", "test value"],
+   "lanes": [{"axis": "z", "at": 0.0, "w": 12.0}],
+   "zones": [{"pass": 1, "y": [-999, 999], "z": [-999, 0]}, {"pass": 2, "y": [-999, 999], "z": [0, 999]}]
+  },
+  "partitions": [[["L", "z", 0.0, -999.0, 999.0]], "ASSUMPTION", "test value"],
+  "baffles": [
+   [
+    {"x": 230, "t": 5, "axis": "z", "from": -60, "to": 999},
+    {"x": 430, "t": 5, "axis": "z", "from": -999, "to": 60},
+    {"x": 630, "t": 5, "axis": "z", "from": -60, "to": 999},
+    {"x": 830, "t": 5, "axis": "z", "from": -999, "to": 60},
+    {"x": 1030, "t": 5, "axis": "z", "from": -60, "to": 999}
+   ],
+   "ASSUMPTION",
+   "test value"
+  ],
+  "channel_l": {
+   "id": [205.0, "ASSUMPTION", "test value"],
+   "length": [150.0, "ASSUMPTION", "test value"],
+   "head_depth": [0.0, "ASSUMPTION", "flat cover"],
+   "t": [7.0, "ASSUMPTION", "test value"]
+  },
+  "channel_r": {
+   "id": [205.0, "ASSUMPTION", "test value"],
+   "length": [60.0, "ASSUMPTION", "test value"],
+   "head_depth": [51.0, "ASSUMPTION", "2:1 head"],
+   "t": [7.0, "ASSUMPTION", "test value"]
+  },
+  "nozzles": {
+   "S1": {"on": "shell", "dir": "+z", "x": 110, "off": 0, "id": 52, "od": 60},
+   "S2": {"on": "shell", "dir": "-z", "x": 1150, "off": 0, "id": 52, "od": 60},
+   "T1": {"on": "left", "dir": "-z", "x": -75, "off": 0, "id": 52, "od": 60},
+   "T2": {"on": "left", "dir": "+z", "x": -75, "off": 0, "id": 52, "od": 60}
+  }
+ },
+ "principle": {
+  "diagram": "2-pass sketch",
+  "arrangement": "shell hot S1 left top -> S2 right bottom, tubes T1 -> T2, 2 passes",
+  "notes": ["Tag a real job EXACT_DRAWING / INFERRED / USER; ASSUMPTION is shown in the report and in every headline number."]
+ },
+ "streams": {
+  "shell": {
+   "name": "nước nóng",
+   "inlet": "S1",
+   "outlet": "S2",
+   "Tin": [80.0, "ASSUMPTION", "test value"],
+   "m": [2.5, "ASSUMPTION", "test value"],
+   "rho": [983.0, "ASSUMPTION", "water 60 C"],
+   "cp": [4185.0, "ASSUMPTION", "test value"],
+   "mu": [0.000467, "ASSUMPTION", "test value"],
+   "k": [0.651, "ASSUMPTION", "test value"]
+  },
+  "tubes": {
+   "name": "nước lạnh",
+   "inlet": "T1",
+   "outlet": "T2",
+   "Tin": [20.0, "ASSUMPTION", "test value"],
+   "m": [3.0, "ASSUMPTION", "test value"],
+   "rho": [995.0, "ASSUMPTION", "water 30 C"],
+   "cp": [4180.0, "ASSUMPTION", "test value"],
+   "mu": [0.0008, "ASSUMPTION", "test value"],
+   "k": [0.615, "ASSUMPTION", "test value"]
+  }
+ },
+ "wall": {"rho": [7850.0, "ASSUMPTION", "test value"], "cp": [500.0, "ASSUMPTION", "test value"], "k": [45.0, "ASSUMPTION", "test value"]},
+ "mesh": {"nc": 8, "size": 3.2, "ns": 64, "dx": 26.0},
+ "run": {"np": 6, "iter_a": 160, "iter_b": 40}
+}

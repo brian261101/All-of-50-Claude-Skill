@@ -1,0 +1,49 @@
+{
+ "_about": "Worked example, engine cad: counterflow double pipe, one touching solid per region built by model/build.py. Not a real equipment: every value is a test value. tests/selftest.py runs it (about 1 min).",
+ "name": "DP",
+ "title": "Counterflow double pipe (CAD engine test)",
+ "type": "cad",
+ "geometry": {
+  "L": [600.0, "ASSUMPTION", "test value"],
+  "r1": [10.0, "ASSUMPTION", "test value"],
+  "r2": [12.0, "ASSUMPTION", "test value"],
+  "r3": [20.0, "ASSUMPTION", "test value"]
+ },
+ "regions": {
+  "inner": {
+   "kind": "fluid",
+   "step": "model/inner.step",
+   "size": 3.0,
+   "rho": [983.0, "ASSUMPTION", "test value"],
+   "cp": [4185.0, "ASSUMPTION", "test value"],
+   "mu": [0.000467, "ASSUMPTION", "test value"],
+   "k": [0.651, "ASSUMPTION", "test value"]
+  },
+  "pipe": {
+   "kind": "solid",
+   "step": "model/pipe.step",
+   "size": 3.0,
+   "rho": [8900.0, "ASSUMPTION", "test value"],
+   "cp": [385.0, "ASSUMPTION", "test value"],
+   "k": [50.0, "ASSUMPTION", "test value"]
+  },
+  "outer": {
+   "kind": "fluid",
+   "step": "model/outer.step",
+   "size": 3.2,
+   "rho": [995.0, "ASSUMPTION", "test value"],
+   "cp": [4180.0, "ASSUMPTION", "test value"],
+   "mu": [0.0008, "ASSUMPTION", "test value"],
+   "k": [0.615, "ASSUMPTION", "test value"]
+  }
+ },
+ "patches": [
+  {"name": "hot_in", "region": "inner", "box": [0, -10.0, -10.0, 0, 10.0, 10.0], "bc": {"type": "inlet", "m": 0.3, "T": 80.0}},
+  {"name": "hot_out", "region": "inner", "box": [600.0, -10.0, -10.0, 600.0, 10.0, 10.0], "bc": {"type": "outlet"}},
+  {"name": "cold_in", "region": "outer", "box": [600.0, -20.0, -20.0, 600.0, 20.0, 20.0], "bc": {"type": "inlet", "m": 0.5, "T": 20.0}},
+  {"name": "cold_out", "region": "outer", "box": [0, -20.0, -20.0, 0, 20.0, 20.0], "bc": {"type": "outlet"}}
+ ],
+ "principle": {"diagram": "counterflow", "arrangement": "counterflow: hot inner +X, cold annulus -X"},
+ "mesh": {"curv": 14},
+ "run": {"np": 6, "iter_a": 160, "iter_b": 40}
+}

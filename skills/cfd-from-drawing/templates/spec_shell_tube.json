@@ -1,0 +1,379 @@
+{
+ "_help": "leaf = [value, TAG, source]; TAG: EXACT_DRAWING INFERRED USER ASSUMPTION TBD CONFLICT. mm, kg/s, deg C, SI. X = 0 on the channel face of the LEFT tubesheet, +Z up, -Y front. Keys starting with _ are ignored.",
+ "name": "TAG",
+ "title": "Equipment title",
+ "type": "shell_tube",
+ "drawing": {
+  "files": [
+   "drawing/..."
+  ],
+  "revision": ""
+ },
+ "geometry": {
+  "shell": {
+   "id": [
+    null,
+    "TBD",
+    ""
+   ],
+   "od": [
+    null,
+    "TBD",
+    ""
+   ],
+   "length": [
+    null,
+    "TBD",
+    "between tubesheet inner faces"
+   ]
+  },
+  "tubesheet": {
+   "t": [
+    null,
+    "TBD",
+    ""
+   ],
+   "od": [
+    null,
+    "TBD",
+    ""
+   ]
+  },
+  "tube": {
+   "od": [
+    null,
+    "TBD",
+    ""
+   ],
+   "t": [
+    null,
+    "TBD",
+    ""
+   ]
+  },
+  "layout": {
+   "_either": "positions: [[[y, z, pass], ...], TAG, source]   OR the pattern below",
+   "pattern": "tri30 | tri60 | sq | sq45",
+   "pitch": [
+    null,
+    "TBD",
+    ""
+   ],
+   "otl": [
+    null,
+    "TBD",
+    "outer tube limit diameter"
+   ],
+   "lanes": [
+    {
+     "axis": "z",
+     "at": 0.0,
+     "w": 12.0
+    }
+   ],
+   "zones": [
+    {
+     "pass": 1,
+     "y": [
+      -999,
+      999
+     ],
+     "z": [
+      -999,
+      0
+     ]
+    },
+    {
+     "pass": 2,
+     "y": [
+      -999,
+      999
+     ],
+     "z": [
+      0,
+      999
+     ]
+    }
+   ]
+  },
+  "rods": [
+   [],
+   "TBD",
+   "[y, z, d, x0, x1] dummy tubes, tie rods, impingement rods, sealing bars"
+  ],
+  "partitions": [
+   [
+    [
+     "L",
+     "z",
+     0.0,
+     -999.0,
+     999.0
+    ]
+   ],
+   "TBD",
+   "[side L|R, normal axis y|z, at, from, to] pass partitions"
+  ],
+  "baffles": [
+   [
+    {
+     "x": 0,
+     "t": 5,
+     "axis": "z",
+     "from": -999,
+     "to": 60
+    }
+   ],
+   "TBD",
+   "x = left face; plate kept between from..to along axis; or rmin / rmax for disc and doughnut"
+  ],
+  "_joint": {
+   "x0": [
+    null,
+    "TBD",
+    "global X of the start"
+   ],
+   "od": [
+    null,
+    "TBD",
+    ""
+   ],
+   "t": [
+    null,
+    "TBD",
+    ""
+   ],
+   "lip": [
+    null,
+    "TBD",
+    ""
+   ],
+   "Rk": [
+    null,
+    "TBD",
+    "knuckle outside radius"
+   ],
+   "Rc": [
+    null,
+    "TBD",
+    "crown outside radius"
+   ],
+   "half": [
+    null,
+    "TBD",
+    "half length"
+   ],
+   "_or": "profile: [[[x, r], ...], TAG, source] inner surface, x from x0"
+  },
+  "channel_l": {
+   "id": [
+    null,
+    "TBD",
+    ""
+   ],
+   "length": [
+    null,
+    "TBD",
+    "tubesheet face to head tangent line or flat cover"
+   ],
+   "head_depth": [
+    0.0,
+    "TBD",
+    "0 = flat cover, ID/4 = 2:1 head"
+   ],
+   "t": [
+    null,
+    "TBD",
+    ""
+   ]
+  },
+  "channel_r": {
+   "id": [
+    null,
+    "TBD",
+    ""
+   ],
+   "length": [
+    null,
+    "TBD",
+    ""
+   ],
+   "head_depth": [
+    0.0,
+    "TBD",
+    ""
+   ],
+   "t": [
+    null,
+    "TBD",
+    ""
+   ]
+  },
+  "nozzles": {
+   "S1": {
+    "on": "shell | left | right",
+    "dir": "+z -z +y -y (+x -x on a cover: off_y, off_z)",
+    "x": [
+     null,
+     "TBD",
+     ""
+    ],
+    "off": [
+     0.0,
+     "TBD",
+     ""
+    ],
+    "id": [
+     null,
+     "TBD",
+     "bore"
+    ],
+    "od": [
+     null,
+     "TBD",
+     ""
+    ],
+    "face": [
+     null,
+     "TBD",
+     "axis to flange face"
+    ]
+   }
+  },
+  "_saddles": {
+   "x": [
+    [
+     0,
+     0
+    ],
+    "TBD",
+    ""
+   ],
+   "z_base": [
+    null,
+    "TBD",
+    "negative"
+   ],
+   "w": [
+    null,
+    "TBD",
+    ""
+   ],
+   "t": [
+    null,
+    "TBD",
+    ""
+   ]
+  }
+ },
+ "principle": {
+  "diagram": "drawing/principle.png",
+  "arrangement": [
+   null,
+   "TBD",
+   "counter / parallel / cross, which nozzle is hot in, cold in"
+  ],
+  "notes": []
+ },
+ "streams": {
+  "shell": {
+   "model": "single_phase | convective (then only T, h)",
+   "name": "",
+   "inlet": "S1",
+   "outlet": "S2",
+   "rho": [
+    null,
+    "TBD",
+    ""
+   ],
+   "cp": [
+    null,
+    "TBD",
+    ""
+   ],
+   "mu": [
+    null,
+    "TBD",
+    ""
+   ],
+   "k": [
+    null,
+    "TBD",
+    ""
+   ],
+   "Tin": [
+    null,
+    "TBD",
+    ""
+   ],
+   "m": [
+    null,
+    "TBD",
+    ""
+   ]
+  },
+  "tubes": {
+   "name": "",
+   "inlet": "T1",
+   "outlet": "T2",
+   "rho": [
+    null,
+    "TBD",
+    ""
+   ],
+   "cp": [
+    null,
+    "TBD",
+    ""
+   ],
+   "mu": [
+    null,
+    "TBD",
+    ""
+   ],
+   "k": [
+    null,
+    "TBD",
+    ""
+   ],
+   "Tin": [
+    null,
+    "TBD",
+    ""
+   ],
+   "m": [
+    null,
+    "TBD",
+    ""
+   ]
+  }
+ },
+ "wall": {
+  "rho": [
+   7850.0,
+   "ASSUMPTION",
+   "steel"
+  ],
+  "cp": [
+   500.0,
+   "ASSUMPTION",
+   ""
+  ],
+  "k": [
+   45.0,
+   "ASSUMPTION",
+   "carbon steel 45, 304 stainless 16, copper 380"
+  ]
+ },
+ "mesh": {
+  "nc": 16,
+  "size": null,
+  "ns": 160,
+  "dx": 30.0
+ },
+ "run": {
+  "np": 8,
+  "iter_a": 260,
+  "iter_b": 40
+ }
+}
